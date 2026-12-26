@@ -8,7 +8,7 @@ describe('rfc', () => {
     const rfc = Rfc.unparsed(input);
 
     expect(rfc.getRfc()).toBe(input);
-    expect(`${rfc}`).toBe(input);
+    expect(rfc.toString()).toBe(input);
     expect(rfc.isGeneric()).toBeFalsy();
     expect(rfc.isForeign()).toBeFalsy();
     expect(rfc.isMoral()).toBeFalsy();
@@ -23,7 +23,7 @@ describe('rfc', () => {
     const rfc = Rfc.unparsed(input);
 
     expect(rfc.getRfc()).toBe(input);
-    expect(`${rfc}`).toBe(input);
+    expect(rfc.toString()).toBe(input);
     expect(rfc.isGeneric()).toBeFalsy();
     expect(rfc.isForeign()).toBeFalsy();
     expect(rfc.isMoral()).toBeTruthy();
@@ -54,7 +54,7 @@ describe('rfc', () => {
   test('parse with correct data', () => {
     const rfc = Rfc.parse('COSC8001137NA');
 
-    expect(`${rfc}`).toBe('COSC8001137NA');
+    expect(String(rfc)).toBe('COSC8001137NA');
     expect(rfc.toString()).toBe('COSC8001137NA');
     expect(rfc.toLocaleString()).toBe('COSC8001137NA');
   });

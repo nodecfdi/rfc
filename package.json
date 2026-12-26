@@ -45,6 +45,15 @@
     "build": "tsdown",
     "release": "release-it"
   },
+  "peerDependencies": {
+    "@types/luxon": "3.4.2",
+    "luxon": "^3.4.4"
+  },
+  "peerDependenciesMeta": {
+    "@types/luxon": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
@@ -62,15 +71,6 @@
     "tsdown": "^0.23.7",
     "typescript": "^6.0.3",
     "vitest": "^5.1.1"
-  },
-  "peerDependencies": {
-    "@types/luxon": "3.4.2",
-    "luxon": "^3.4.4"
-  },
-  "peerDependenciesMeta": {
-    "@types/luxon": {
-      "optional": true
-    }
   },
   "commitlint": {
     "extends": [

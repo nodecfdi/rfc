@@ -6,6 +6,10 @@ export default class InvalidIntegerToConverterError extends Error {
     this.value = value;
   }
 
+  public getValue(): number {
+    return this.value;
+  }
+
   public static lowerThanZero(value: number): InvalidIntegerToConverterError {
     return new InvalidIntegerToConverterError(
       'The integer serial number is lower than zero',
@@ -18,9 +22,5 @@ export default class InvalidIntegerToConverterError extends Error {
       'The integer serial number is greater than maximum value',
       value,
     );
-  }
-
-  public getValue(): number {
-    return this.value;
   }
 }

@@ -6,6 +6,10 @@ export default class InvalidExpressionToParseError extends Error {
     this.rfc = rfc;
   }
 
+  public getRfc(): string {
+    return this.rfc;
+  }
+
   public static invalidParts(rfc: string): InvalidExpressionToParseError {
     return new InvalidExpressionToParseError(
       'The RFC expression does not contain the valid parts',
@@ -18,9 +22,5 @@ export default class InvalidExpressionToParseError extends Error {
       'The RFC expression does not contain a valid date',
       rfc,
     );
-  }
-
-  public getRfc(): string {
-    return this.rfc;
   }
 }

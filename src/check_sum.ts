@@ -47,6 +47,7 @@ export default class CheckSum {
   };
 
   public calculate(rfc: string): string {
+    // eslint-disable-next-line @typescript-eslint/no-misused-spread
     const chars = [...rfc.replaceAll('Ñ', '#')];
     const { length } = chars;
 
