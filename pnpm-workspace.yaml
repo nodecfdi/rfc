@@ -12,7 +12,3 @@ shellEmulator: true
 permissions:
   tsdown:
     skills: true
-
-skills:
-  dirs:
-    - .agents/skills
