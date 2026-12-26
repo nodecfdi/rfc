@@ -1,3 +1,4 @@
+import { beforeAll, describe, expect, test } from 'vitest';
 import CheckSum from '../../src/check_sum';
 
 describe('checksum', () => {

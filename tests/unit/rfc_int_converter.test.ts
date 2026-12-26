@@ -1,3 +1,4 @@
+import { beforeAll, describe, expect, test } from 'vitest';
 import RfcIntConverter from '../../src/rfc_int_converter';
 
 describe('rfc int converter', () => {

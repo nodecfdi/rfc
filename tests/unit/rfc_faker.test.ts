@@ -1,3 +1,4 @@
+import { beforeAll, describe, expect, test } from 'vitest';
 import Rfc from '../../src/rfc';
 import RfcFaker from '../../src/rfc_faker';
 
