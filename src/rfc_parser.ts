@@ -1,5 +1,5 @@
 import { DateTime } from 'luxon';
-import { InvalidExpressionToParseError } from '#src/errors';
+import { InvalidExpressionToParseError } from './errors';
 
 export default class RfcParser {
   private constructor(

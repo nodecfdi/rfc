@@ -1,6 +1,6 @@
-import CheckSum from '#src/check_sum';
-import RfcIntConverter from '#src/rfc_int_converter';
-import RfcParser from '#src/rfc_parser';
+import CheckSum from './check_sum';
+import RfcIntConverter from './rfc_int_converter';
+import RfcParser from './rfc_parser';
 
 /**
  * Value object representation of an RFC.

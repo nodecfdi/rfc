@@ -19,12 +19,10 @@
     "mexican",
     "homoclave"
   ],
-  "imports": {
-    "#src/*": "./src/*.js"
-  },
   "exports": {
     ".": "./dist/index.js",
-    "./errors": "./dist/errors.js"
+    "./errors": "./dist/errors.js",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"

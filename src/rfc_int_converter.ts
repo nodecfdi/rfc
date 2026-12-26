@@ -1,5 +1,5 @@
 import { DateTime } from 'luxon';
-import { InvalidIntegerToConverterError } from '#src/errors';
+import { InvalidIntegerToConverterError } from './errors';
 
 /**
  * RfcIntConverter is a helper class to convert from an integer to RFC and backwards.
