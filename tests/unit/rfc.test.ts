@@ -143,6 +143,17 @@ describe('rfc', () => {
     expect(thrownFunction).toThrow('operaciones con extranjeros');
   });
 
+  test('disallow generic and foreign in lower case', () => {
+    expect(Rfc.isValid('xaxx010101000', Rfc.DISALLOW_GENERIC)).toBeFalsy();
+    expect(Rfc.isValid('xexx010101000', Rfc.DISALLOW_FOREIGN)).toBeFalsy();
+    expect(() => {
+      Rfc.checkIsValid('xaxx010101000', Rfc.DISALLOW_GENERIC);
+    }).toThrow('público en general');
+    expect(() => {
+      Rfc.checkIsValid('xexx010101000', Rfc.DISALLOW_FOREIGN);
+    }).toThrow('operaciones con extranjeros');
+  });
+
   test('is valid', () => {
     expect(Rfc.isValid('COSC8001137NA')).toBeTruthy();
   });

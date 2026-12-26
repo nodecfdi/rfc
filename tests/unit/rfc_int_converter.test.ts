@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, test } from 'vitest';
+import { InvalidIntegerToConverterError } from '../../src/errors';
 import RfcIntConverter from '../../src/rfc_int_converter';
 
 describe('rfc int converter', () => {
@@ -51,6 +52,23 @@ describe('rfc int converter', () => {
       'greater than maximum',
     );
   });
+
+  test.each([NaN, 1.5, Infinity, -Infinity])(
+    'throw error using non-integer value %s',
+    (value) => {
+      expect(() => converter.intToString(value)).toThrow(InvalidIntegerToConverterError);
+      expect(() => converter.intToString(value)).toThrow('not a valid integer');
+    },
+  );
+
+  test.each(['AAAA000229AAA', 'AAAA040229AAA', 'AAAA960229AAA'])(
+    'round trip leap year date %s',
+    (inputRfc: string) => {
+      const serial = converter.stringToInt(inputRfc);
+
+      expect(converter.intToString(serial)).toBe(inputRfc);
+    },
+  );
 
   test('rfc persona moral persona fisica bounds', () => {
     expect(RfcIntConverter.FISICA_LOWER_BOUND).toBe(RfcIntConverter.MORAL_UPPER_BOUND + 1);

@@ -3,6 +3,7 @@ export default class InvalidExpressionToParseError extends Error {
 
   private constructor(message: string, rfc: string) {
     super(message);
+    this.name = 'InvalidExpressionToParseError';
     this.rfc = rfc;
   }
 

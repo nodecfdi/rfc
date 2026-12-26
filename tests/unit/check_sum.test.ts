@@ -25,4 +25,8 @@ describe('checksum', () => {
   test('check sum with rfc moral', () => {
     expect(checksum.calculate('IDE2001209V6')).toBe('6');
   });
+
+  test('check sum ignores unmapped characters', () => {
+    expect(checksum.calculate('COS-8001137N0')).toBe('9');
+  });
 });

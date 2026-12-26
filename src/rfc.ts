@@ -20,6 +20,10 @@ export default class Rfc {
 
   public static readonly DISALLOW_FOREIGN = 2;
 
+  private static readonly checkSum = new CheckSum();
+
+  private static readonly converter = new RfcIntConverter();
+
   private readonly rfc: string;
 
   private readonly length: number;
@@ -34,9 +38,10 @@ export default class Rfc {
    */
   private serial: number | undefined;
 
-  private constructor(rfc: string) {
+  private constructor(rfc: string, serial?: number) {
     this.rfc = rfc;
     this.length = this.rfc.length;
+    this.serial = serial;
   }
 
   /**
@@ -79,13 +84,13 @@ export default class Rfc {
    * Be aware that there are some valid RFC with invalid checksum.
    */
   public calculateChecksum(): string {
-    this.checksum ??= new CheckSum().calculate(this.getRfc());
+    this.checksum ??= Rfc.checkSum.calculate(this.rfc);
 
     return this.checksum;
   }
 
   /**
-   * Return true if the last character of the RFC is the sma as the calculated checksum.
+   * Return true if the last character of the RFC is the same as the calculated checksum.
    * Be aware that there are some valid RFC with invalid checksum.
    */
   public doesCheckSumMatch(): boolean {
@@ -96,7 +101,7 @@ export default class Rfc {
    * Calculates the serial number (integer representation) of the RFC
    */
   public calculateSerial(): number {
-    this.serial ??= new RfcIntConverter().stringToInt(this.getRfc());
+    this.serial ??= Rfc.converter.stringToInt(this.rfc);
 
     return this.serial;
   }
@@ -117,20 +122,12 @@ export default class Rfc {
    * Parse a string and return a new Rfc instance, otherwise will throw an exception.
    *
    * @param rfc -
-   * @throws InvalidExpressionToParseException
+   * @throws InvalidExpressionToParseError
    */
   public static parse(rfc: string): Rfc {
-    const parts = RfcParser.parse(rfc);
-    const rfcResult = [
-      parts.getName(),
-      parts.getYear().toString().padStart(2, '0'),
-      parts.getMonth().toString().padStart(2, '0'),
-      parts.getDay().toString().padStart(2, '0'),
-      parts.getHKey(),
-      parts.getChecksum(),
-    ].join('');
+    RfcParser.parse(rfc);
 
-    return new Rfc(rfcResult);
+    return new Rfc(rfc.toUpperCase());
   }
 
   /**
@@ -147,7 +144,7 @@ export default class Rfc {
   }
 
   /**
-   * Method to create the object if and only you already thrust the contents.
+   * Method to create the object if and only you already trust the contents.
    *
    * @param rfc -
    */
@@ -159,10 +156,10 @@ export default class Rfc {
    * Create a Rfc object based on its numeric representation.
    *
    * @param serial -
-   * @throws InvalidIntegerToConvertException
+   * @throws InvalidIntegerToConverterError
    */
   public static fromSerial(serial: number): Rfc {
-    return new Rfc(new RfcIntConverter().intToString(serial));
+    return new Rfc(this.converter.intToString(serial), serial);
   }
 
   public static newGeneric(): Rfc {
@@ -184,15 +181,15 @@ export default class Rfc {
   }
 
   public static checkIsValid(value: string, flags = 0): void {
-    if (flags & this.DISALLOW_GENERIC && value === this.RFC_GENERIC) {
+    const rfc = this.parse(value);
+
+    if ((flags & this.DISALLOW_GENERIC) !== 0 && rfc.isGeneric()) {
       throw new Error('No se permite el RFC genérico para público en general');
     }
 
-    if (flags & this.DISALLOW_FOREIGN && value === this.RFC_FOREIGN) {
+    if ((flags & this.DISALLOW_FOREIGN) !== 0 && rfc.isForeign()) {
       throw new Error('No se permite el RFC genérico para operaciones con extranjeros');
     }
-
-    RfcParser.parse(value);
   }
 
   public static obtainDate(rfc: string): number {

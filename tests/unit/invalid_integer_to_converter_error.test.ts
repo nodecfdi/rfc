@@ -7,6 +7,7 @@ describe('invalid integer to converter error', () => {
     const exception = InvalidIntegerToConverterError.lowerThanZero(value);
 
     expect(exception).toBeInstanceOf(Error);
+    expect(exception.name).toBe('InvalidIntegerToConverterError');
     expect(exception.getValue()).toBe(value);
     expect(exception.message).toContain('lower than zero');
   });
@@ -16,7 +17,18 @@ describe('invalid integer to converter error', () => {
     const exception = InvalidIntegerToConverterError.greaterThanMaximum(value);
 
     expect(exception).toBeInstanceOf(Error);
+    expect(exception.name).toBe('InvalidIntegerToConverterError');
     expect(exception.getValue()).toBe(value);
     expect(exception.message).toContain('greater than maximum');
+  });
+
+  test('error not an integer', () => {
+    const value = 1.5;
+    const exception = InvalidIntegerToConverterError.notAnInteger(value);
+
+    expect(exception).toBeInstanceOf(Error);
+    expect(exception.name).toBe('InvalidIntegerToConverterError');
+    expect(exception.getValue()).toBe(value);
+    expect(exception.message).toContain('not a valid integer');
   });
 });

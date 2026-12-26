@@ -7,6 +7,7 @@ describe('invalid expression to parse error', () => {
     const exception = InvalidExpressionToParseError.invalidParts(value);
 
     expect(exception).toBeInstanceOf(Error);
+    expect(exception.name).toBe('InvalidExpressionToParseError');
     expect(exception.getRfc()).toBe(value);
     expect(exception.message).toContain('valid parts');
   });
@@ -16,6 +17,7 @@ describe('invalid expression to parse error', () => {
     const exception = InvalidExpressionToParseError.invalidDate(value);
 
     expect(exception).toBeInstanceOf(Error);
+    expect(exception.name).toBe('InvalidExpressionToParseError');
     expect(exception.getRfc()).toBe(value);
     expect(exception.message).toContain('valid date');
   });

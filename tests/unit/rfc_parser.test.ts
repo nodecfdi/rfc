@@ -1,5 +1,6 @@
 import { DateTime } from 'luxon';
 import { describe, expect, test } from 'vitest';
+import { InvalidExpressionToParseError } from '../../src/errors';
 import RfcParser from '../../src/rfc_parser';
 
 describe('rfc parser', () => {
@@ -49,14 +50,21 @@ describe('rfc parser', () => {
     expect(parser.getDay()).toBe(29);
   });
 
-  test.each([[''], ['AAA-010101AAA'], ['ÁAAA010101AAA'], ['AAAA010101AA'], ['AA010101AAA']])(
-    'parse using invalid expressions %s',
-    (value) => {
-      expect(() => RfcParser.parse(value)).toThrow('valid parts');
-    },
-  );
+  test.each([
+    [''],
+    ['AAA-010101AAA'],
+    ['ÁAAA010101AAA'],
+    ['AAAA010101AA'],
+    ['AA010101AAA'],
+    ['ßA010101AAA'],
+    ['A'.repeat(1000)],
+  ])('parse using invalid expressions %s', (value) => {
+    expect(() => RfcParser.parse(value)).toThrow(InvalidExpressionToParseError);
+    expect(() => RfcParser.parse(value)).toThrow('valid parts');
+  });
 
   test.each([['AAAA010229AAA'], ['AAAA010132AAA']])('parse_using_invalid_dates %s', (value) => {
+    expect(() => RfcParser.parse(value)).toThrow(InvalidExpressionToParseError);
     expect(() => RfcParser.parse(value)).toThrow('date');
   });
 });

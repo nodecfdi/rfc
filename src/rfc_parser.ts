@@ -2,6 +2,24 @@ import { DateTime } from 'luxon';
 import { InvalidExpressionToParseError } from './errors';
 
 export default class RfcParser {
+  /**
+   * Explicación de la expresión regular:
+   * - desde el inicio
+   *      /^
+   * - letras para el nombre (3 para morales, 4 para físicas)
+   *      (?<name>[A-ZÑ&]{3,4})
+   * - año mes y día, la validez de la fecha se comprueba después
+   *      (?<year>\d{2})(?<month>\d{2})(?<day>\d{2})
+   * - homoclave (letra o dígito 2 veces + A o dígito 1 vez)
+   *      (?<hkey>[A-Z\d]{2})(?<checksum>[A\d])
+   * - hasta el final
+   *      $/
+   * - tratamiento unicode
+   *      u
+   */
+  private static readonly RFC_REGEX
+    = /^(?<name>[A-ZÑ&]{3,4})(?<year>\d{2})(?<month>\d{2})(?<day>\d{2})(?<hkey>[A-Z\d]{2})(?<checksum>[A\d])$/u;
+
   private constructor(
     /**
     "siglas" part ____000101AAA
@@ -63,41 +81,25 @@ export default class RfcParser {
 
   /**
    * @param rfc -
-   * @throws InvalidExpressionToParseException
+   * @throws InvalidExpressionToParseError
    *
    */
   public static parse(rfc: string): RfcParser {
-    /**
-     * Explicación de la expresión regular:
-     * - desde el inicio
-     *      /^
-     * - letras y números para el nombre (3 para morales, 4 para físicas)
-     *      (?<name>[A-ZÑ&]\{3,4\})
-     * - año mes y día, la validez de la fecha se comprueba después
-     *      (?<year>[0-9]\{2\})(?<month>[0-9]\{2\})(?<day>[0-9]\{2\})
-     * - homoclave (letra o dígito 2 veces + A o dígito 1 vez)
-     *      (?<hkey>[A-Z0-9]\{2\})(?<checksum>[A0-9]\{1\})
-     * - hasta el final
-     *      $/
-     * - tratamiento unicode
-     *      u
-     */
-    const regex
-      = /^(?<name>[A-ZÑ&]{3,4})(?<year>\d{2})(?<month>\d{2})(?<day>\d{2})(?<hkey>[A-Z\d]{2})(?<checksum>[A\d])$/u;
-    const matches = regex.exec(rfc.toUpperCase());
+    if (rfc.length !== 12 && rfc.length !== 13) {
+      throw InvalidExpressionToParseError.invalidParts(rfc);
+    }
+
+    const matches = this.RFC_REGEX.exec(rfc.toUpperCase());
 
     if (!matches?.groups) {
-      throw new Error('The RFC expression does not contain the valid parts');
+      throw InvalidExpressionToParseError.invalidParts(rfc);
     }
 
     const date = DateTime.fromISO(
       `20${matches.groups.year}-${matches.groups.month}-${matches.groups.day}`,
     );
 
-    if (
-      `${matches.groups.year}${matches.groups.month}${matches.groups.day}`
-      !== date.toFormat('yyLLdd')
-    ) {
+    if (!date.isValid) {
       throw InvalidExpressionToParseError.invalidDate(rfc);
     }
 

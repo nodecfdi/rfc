@@ -2,8 +2,12 @@ import RfcIntConverter from './rfc_int_converter';
 
 /**
  * This class creates a random but syntactically valid Rfc string.
+ *
+ * Uses `Math.random()` and is intended for testing/mocking only (not cryptographic use).
  */
 export default class RfcFaker {
+  private static readonly converter = new RfcIntConverter();
+
   /**
    * Return an RFC for Persona Moral (12 multibyte chars length) or Persona Fisica (13 multibyte chars length)
    *
@@ -42,10 +46,8 @@ export default class RfcFaker {
   }
 
   protected privateMakeRfc(lowerBound: number, upperBound: number): string {
-    const converter = new RfcIntConverter();
-    const limiteSuperior = Math.random() * (upperBound - lowerBound + 1);
-    const random = Math.floor(limiteSuperior + lowerBound);
+    const random = lowerBound + Math.floor(Math.random() * (upperBound - lowerBound + 1));
 
-    return converter.intToString(random);
+    return RfcFaker.converter.intToString(random);
   }
 }

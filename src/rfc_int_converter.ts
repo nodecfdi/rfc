@@ -1,11 +1,10 @@
-import { DateTime } from 'luxon';
 import { InvalidIntegerToConverterError } from './errors';
 
 /**
  * RfcIntConverter is a helper class to convert from an integer to RFC and backwards.
  * It should be used with well known string expressions: upper case and be valid according to RFC rules.
  *
- * The integer value is a 64-bit integer, goes from 0 to 332,162,701,516,799.
+ * The integer value is a 64-bit integer, goes from 0 to 331,482,040,243,199.
  * It can be stored in a PHP integer, mysql big int, sqlite int, etc.
  *
  * The way to transform the string to integer is splitting the contents into 9 parts with different bases:
@@ -28,9 +27,13 @@ export default class RfcIntConverter {
 
   public static readonly MORAL_UPPER_BOUND = RfcIntConverter.FISICA_LOWER_BOUND - 1; // EXP[last] - 1
 
-  private readonly BASES = [11, 36, 36, 36_525, 28, 28, 28, 29];
+  private static readonly EPOCH_2000_UTC = Date.UTC(2000, 0, 1);
 
-  private readonly EXP = [
+  private static readonly MS_PER_DAY = 86_400_000;
+
+  private static readonly BASES = [11, 36, 36, 36_525, 28, 28, 28, 29];
+
+  private static readonly EXP = [
     1,
     11,
     396,
@@ -41,9 +44,9 @@ export default class RfcIntConverter {
     11_430_415_180_800,
   ];
 
-  private readonly CSUM_INT_CHAR = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A'];
+  private static readonly CSUM_INT_CHAR = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A'];
 
-  private readonly CSUM_CHAR_INT: Record<string, number> = {
+  private static readonly CSUM_CHAR_INT: Record<string, number> = {
     '0': 0,
     '1': 1,
     '2': 2,
@@ -57,7 +60,7 @@ export default class RfcIntConverter {
     'A': 10,
   };
 
-  private readonly HKEY_INT_CHAR = [
+  private static readonly HKEY_INT_CHAR = [
     '0',
     '1',
     '2',
@@ -96,7 +99,7 @@ export default class RfcIntConverter {
     'Z',
   ];
 
-  private readonly HKEY_CHAR_INT: Record<string, number> = {
+  private static readonly HKEY_CHAR_INT: Record<string, number> = {
     '0': 0,
     '1': 1,
     '2': 2,
@@ -135,7 +138,7 @@ export default class RfcIntConverter {
     'Z': 35,
   };
 
-  private readonly NAME_REQ_INT_CHAR = [
+  private static readonly NAME_REQ_INT_CHAR = [
     'A',
     'B',
     'C',
@@ -163,11 +166,10 @@ export default class RfcIntConverter {
     'Y',
     'Z',
     '&',
-    '#',
+    'Ñ',
   ];
 
-  private readonly NAME_REQ_CHAR_INT: Record<string, number> = {
-    '#': 27,
+  private static readonly NAME_REQ_CHAR_INT: Record<string, number> = {
     '&': 26,
     'A': 0,
     'B': 1,
@@ -195,10 +197,11 @@ export default class RfcIntConverter {
     'X': 23,
     'Y': 24,
     'Z': 25,
+    'Ñ': 27,
   };
 
-  private readonly NAME_OPT_INT_CHAR = [
-    '_',
+  private static readonly NAME_OPT_INT_CHAR = [
+    '',
     'A',
     'B',
     'C',
@@ -226,11 +229,10 @@ export default class RfcIntConverter {
     'Y',
     'Z',
     '&',
-    '#',
+    'Ñ',
   ];
 
-  private readonly NAME_OPT_CHAR_INT: Record<string, number> = {
-    '#': 28,
+  private static readonly NAME_OPT_CHAR_INT: Record<string, number> = {
     '&': 27,
     '_': 0,
     'A': 1,
@@ -259,6 +261,7 @@ export default class RfcIntConverter {
     'X': 24,
     'Y': 25,
     'Z': 26,
+    'Ñ': 28,
   };
 
   /**
@@ -269,28 +272,31 @@ export default class RfcIntConverter {
    * @param rfc -
    */
   public stringToInt(rfc: string): number {
-    const vString = rfc.replaceAll('Ñ', '#').padStart(13, '_');
-    const integers = [
-      this.EXP[0] * this.CSUM_CHAR_INT[vString.charAt(12)],
-      this.EXP[1] * this.HKEY_CHAR_INT[vString.charAt(11)],
-      this.EXP[2] * this.HKEY_CHAR_INT[vString.charAt(10)],
-      this.EXP[3] * this.strDateToInt(vString.slice(4, 10)),
-      this.EXP[4] * this.NAME_REQ_CHAR_INT[vString.charAt(3)],
-      this.EXP[5] * this.NAME_REQ_CHAR_INT[vString.charAt(2)],
-      this.EXP[6] * this.NAME_REQ_CHAR_INT[vString.charAt(1)],
-      this.EXP[7] * this.NAME_OPT_CHAR_INT[vString.charAt(0)],
-    ];
+    const vString = rfc.padStart(13, '_');
 
-    return integers.reduce((a, b) => a + b, 0);
+    return (
+      RfcIntConverter.EXP[0] * RfcIntConverter.CSUM_CHAR_INT[vString.charAt(12)]
+      + RfcIntConverter.EXP[1] * RfcIntConverter.HKEY_CHAR_INT[vString.charAt(11)]
+      + RfcIntConverter.EXP[2] * RfcIntConverter.HKEY_CHAR_INT[vString.charAt(10)]
+      + RfcIntConverter.EXP[3] * this.strDateToInt(vString.slice(4, 10))
+      + RfcIntConverter.EXP[4] * RfcIntConverter.NAME_REQ_CHAR_INT[vString.charAt(3)]
+      + RfcIntConverter.EXP[5] * RfcIntConverter.NAME_REQ_CHAR_INT[vString.charAt(2)]
+      + RfcIntConverter.EXP[6] * RfcIntConverter.NAME_REQ_CHAR_INT[vString.charAt(1)]
+      + RfcIntConverter.EXP[7] * RfcIntConverter.NAME_OPT_CHAR_INT[vString.charAt(0)]
+    );
   }
 
   /**
    * Convert an integer expression to a valid RFC string expression.
    *
    * @param value -
-   * @throws InvalidIntegerToConvertException if value is lower than zero or greater than maximum value
+   * @throws InvalidIntegerToConverterError if value is not an integer, lower than zero or greater than maximum value
    */
   public intToString(value: number): string {
+    if (!Number.isSafeInteger(value)) {
+      throw InvalidIntegerToConverterError.notAnInteger(value);
+    }
+
     if (value < 0) {
       throw InvalidIntegerToConverterError.lowerThanZero(value);
     }
@@ -302,40 +308,39 @@ export default class RfcIntConverter {
     const integers: number[] = [];
     let temporaryValue = value;
 
-    for (const base of this.BASES) {
+    for (const base of RfcIntConverter.BASES) {
       const integer = temporaryValue % base;
 
       temporaryValue = (temporaryValue - integer) / base;
       integers.push(integer);
     }
 
-    const valuesString: string[] = [
-      this.NAME_OPT_INT_CHAR[integers[7]],
-      this.NAME_REQ_INT_CHAR[integers[6]],
-      this.NAME_REQ_INT_CHAR[integers[5]],
-      this.NAME_REQ_INT_CHAR[integers[4]],
-      this.intTostrDate(integers[3]),
-      this.HKEY_INT_CHAR[integers[2]],
-      this.HKEY_INT_CHAR[integers[1]],
-      this.CSUM_INT_CHAR[integers[0]],
-    ];
-
-    return valuesString.join('').replaceAll('_', '').replaceAll('#', 'Ñ');
-  }
-
-  protected strDateToInt(value: string): number {
-    const valueDate = DateTime.fromFormat(`20${value}`, 'yyyyLLdd');
-
-    return Math.round(
-      Math.abs(DateTime.fromObject({ day: 1, month: 1, year: 2_000 }).diff(valueDate, 'days').days),
+    return (
+      RfcIntConverter.NAME_OPT_INT_CHAR[integers[7]]
+      + RfcIntConverter.NAME_REQ_INT_CHAR[integers[6]]
+      + RfcIntConverter.NAME_REQ_INT_CHAR[integers[5]]
+      + RfcIntConverter.NAME_REQ_INT_CHAR[integers[4]]
+      + this.intTostrDate(integers[3])
+      + RfcIntConverter.HKEY_INT_CHAR[integers[2]]
+      + RfcIntConverter.HKEY_INT_CHAR[integers[1]]
+      + RfcIntConverter.CSUM_INT_CHAR[integers[0]]
     );
   }
 
+  protected strDateToInt(value: string): number {
+    const year = 2000 + Number(value.slice(0, 2));
+    const month = Number(value.slice(2, 4)) - 1;
+    const day = Number(value.slice(4, 6));
+
+    return (Date.UTC(year, month, day) - RfcIntConverter.EPOCH_2000_UTC) / RfcIntConverter.MS_PER_DAY;
+  }
+
   protected intTostrDate(value: number): string {
-    return DateTime.fromObject({ day: 1, month: 1, year: 2_000 })
-      .plus({
-        days: value,
-      })
-      .toFormat('yyLLdd');
+    const date = new Date(RfcIntConverter.EPOCH_2000_UTC + value * RfcIntConverter.MS_PER_DAY);
+    const year = String(date.getUTCFullYear() - 2000).padStart(2, '0');
+    const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(date.getUTCDate()).padStart(2, '0');
+
+    return `${year}${month}${day}`;
   }
 }

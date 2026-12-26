@@ -3,6 +3,7 @@ export default class InvalidIntegerToConverterError extends Error {
 
   private constructor(message: string, value: number) {
     super(message);
+    this.name = 'InvalidIntegerToConverterError';
     this.value = value;
   }
 
@@ -20,6 +21,13 @@ export default class InvalidIntegerToConverterError extends Error {
   public static greaterThanMaximum(value: number): InvalidIntegerToConverterError {
     return new InvalidIntegerToConverterError(
       'The integer serial number is greater than maximum value',
+      value,
+    );
+  }
+
+  public static notAnInteger(value: number): InvalidIntegerToConverterError {
+    return new InvalidIntegerToConverterError(
+      'The serial number is not a valid integer',
       value,
     );
   }
