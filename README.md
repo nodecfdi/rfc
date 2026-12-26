@@ -12,8 +12,6 @@
 [![Violations][badge-violations]][violations]
 [![Total Downloads][badge-downloads]][downloads]
 
-> Library to deal with Mexican RFC
-
 :us: The documentation of this project is in spanish as this is the natural language for intended audience.
 
 :mexico: La documentación del proyecto está en español porque ese es el lenguaje principal de los usuarios.
@@ -29,13 +27,11 @@ Librería inspirada por la versión para php <https://github.com/phpcfdi/rfc>
 
 ## Documentación
 
-La documentación está disponible en el sitio web [NodeCfdi](https://nodecfdi.com/librarys/rfc/getting-started/)
+La documentación está disponible en el sitio web [NodeCfdi](https://nodecfdi.com/packages/rfc/getting-started/)
 
 ## Soporte
 
 Puedes obtener soporte abriendo un ticket en Github.
-
-Adicionalmente, esta librería pertenece a la comunidad [OcelotlStudio](https://ocelotlstudio.com), así que puedes usar los mismos canales de comunicación para obtener ayuda de algún miembro de la comunidad.
 
 ## Compatibilidad
 
@@ -50,7 +46,7 @@ Las contribuciones con bienvenidas. Por favor lee [CONTRIBUTING][] para más det
 
 ## Copyright and License
 
-The `@nodecfdi/rfc` library is copyright © [NodeCfdi](https://github.com/nodecfdi) - [OcelotlStudio](https://ocelotlstudio.com) and licensed for use under the MIT License (MIT). Please see [LICENSE][] for more information.
+The `@nodecfdi/rfc` library is copyright © [NodeCfdi](https://github.com/nodecfdi) and licensed for use under the MIT License (MIT). Please see [LICENSE][] for more information.
 
 [contributing]: https://github.com/nodecfdi/.github/blob/main/docs/CONTRIBUTING.md
 [changelog]: https://github.com/nodecfdi/rfc/blob/main/CHANGELOG.md
@@ -58,7 +54,7 @@ The `@nodecfdi/rfc` library is copyright © [NodeCfdi](https://github.com/nodecf
 [node-version]: https://www.npmjs.com/package/@nodecfdi/rfc
 [discord]: https://discord.gg/AsqX8fkW2k
 [release]: https://www.npmjs.com/package/@nodecfdi/rfc
-[license]: https://github.com/nodecfdi/rfc/blob/main/LICENSE.md
+[license]: https://github.com/nodecfdi/rfc/blob/main/LICENSE
 [build]: https://github.com/nodecfdi/rfc/actions/workflows/build.yml?query=branch:main
 [reliability]: https://sonarcloud.io/component_measures?id=nodecfdi_rfc&metric=Reliability
 [maintainability]: https://sonarcloud.io/component_measures?id=nodecfdi_rfc&metric=Maintainability
