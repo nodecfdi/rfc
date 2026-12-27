@@ -5,143 +5,238 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [v2.0.6](https://luffynando.github.com/nodecfdi/rfc/compare/v2.0.5...v2.0.6)
+## [v3.0.0](https://github.com/nodecfdi/rfc/compare/v2.0.6...v3.0.0)
 
 ### Commits
 
-- chore: :arrow_up: update dependencies [`2903aa1`](https://luffynando.github.com/nodecfdi/rfc/commit/2903aa1f557075ecb0ef32c6cec4fab43818a2ef)
+- refactor: :recycle: configure project tooling, dependencies, and code style settings [`161d8af`](https://github.com/nodecfdi/rfc/commit/161d8af159074204bc7b3cc10814eb99690d0df5)
+- chore: :wastebasket: remove documentation files [`455550a`](https://github.com/nodecfdi/rfc/commit/455550a589ae81e4bcf2a7c62f55678a5732ff4d)
+- docs: :memo: add comprehensive documentation and quick start guide [`8da75bd`](https://github.com/nodecfdi/rfc/commit/8da75bd6712b91cd807390a91e9e0297af42f5c9)
+- refactor: :recycle: optimize RFC checksum calculation and integer conversion performance [`f32cec4`](https://github.com/nodecfdi/rfc/commit/f32cec458aed65dcd573580dd034c6c9dca4ca90)
+- refactor: :recycle: improve code style and formatting across codebase [`3c4a695`](https://github.com/nodecfdi/rfc/commit/3c4a695f5632aae33d0cd5f36323197a83f2e28b)
+- build: :arrow_up: update dependencies and pnpm version [`fb44576`](https://github.com/nodecfdi/rfc/commit/fb4457619c5fd6c118c6c4630a8a37f4f6dbedb1)
+- refactor: :recycle: remove old config files for tool code [`c53985e`](https://github.com/nodecfdi/rfc/commit/c53985ea93f4cceb68e30ca7edb2cd536c39a27c)
+- ci: :green_heart: add Github Actions workflows for CI, docs notification and Sonarcloud [`a760fce`](https://github.com/nodecfdi/rfc/commit/a760fce57ac0a29712d1686a56a01399f302595e)
+- refactor: :recycle: remove github workflows and update husky commit-msg command [`ce8958c`](https://github.com/nodecfdi/rfc/commit/ce8958c94c1dc8bc73aa76786ce0cb2051adcf97)
+- build: :construction_worker: add IIFE browser build [`9e1c8b7`](https://github.com/nodecfdi/rfc/commit/9e1c8b7238973b1f3b6df0e08dfff36902832e5d)
+- refactor: :recycle: replace subpath imports with relative paths [`956bf9f`](https://github.com/nodecfdi/rfc/commit/956bf9fef4f34273748a8bf0ce07418c3859c1b6)
+- chore: :arrow_up: migrate to pnpm workspace and update node and pnpm versions [`ca6502e`](https://github.com/nodecfdi/rfc/commit/ca6502eefb2dded1f1a493dbcf4fcdde58892f0e)
+- docs: :memo: add installation instructions for pnpm, yarn, and bun in README [`bcfbf4c`](https://github.com/nodecfdi/rfc/commit/bcfbf4c0fc4d0ee84a159a2175918043b72ae068)
+- docs: :memo: update documentation links and remove outdated notices [`164ca8b`](https://github.com/nodecfdi/rfc/commit/164ca8b267b82f5498aafa33ba47e80c1ccfa6aa)
+- chore: :construction_worker: update dependencies and configuration files [`f263712`](https://github.com/nodecfdi/rfc/commit/f263712f726c03f87e9655e650af53ab0ac3324d)
+- refactor: :recycle: rename test files to use .test.ts [`cc0211c`](https://github.com/nodecfdi/rfc/commit/cc0211cbd7b1103de7ef58d1095c9b65e4749d0d)
 
-## [v2.0.5](https://luffynando.github.com/nodecfdi/rfc/compare/v2.0.4...v2.0.5) - 2024-09-11
+## [v2.0.6](https://github.com/nodecfdi/rfc/compare/v2.0.5...v2.0.6) - 2024-10-05
 
 ### Commits
 
-- docs: :memo: update generated docs with typedoc and new theme in mode expand [`42058c5`](https://luffynando.github.com/nodecfdi/rfc/commit/42058c541f0aa41c03602bdfb20ad99443996d71)
-- refactor: :wastebasket: remove old config and unused file configs dirs and files [`b94afb8`](https://luffynando.github.com/nodecfdi/rfc/commit/b94afb88ee4bc1b4a98a6a9d9e9aef675b9cd1ea)
-- docs: :memo: generate docs [`65d7d75`](https://luffynando.github.com/nodecfdi/rfc/commit/65d7d7529738755c2178c20b470606e861e5f3e8)
+- chore(release): :tada: 2.0.6 [`2863208`](https://github.com/nodecfdi/rfc/commit/28632080cd878832c2c790d33afa862c461f8cf6)
+- chore: :arrow_up: update dependencies [`2903aa1`](https://github.com/nodecfdi/rfc/commit/2903aa1f557075ecb0ef32c6cec4fab43818a2ef)
 
-## [v2.0.4](https://luffynando.github.com/nodecfdi/rfc/compare/v2.0.3...v2.0.4) - 2024-07-01
+## [v2.0.5](https://github.com/nodecfdi/rfc/compare/v2.0.4...v2.0.5) - 2024-09-11
 
 ### Commits
 
-- docs: :memo: generate docs [`e628da0`](https://luffynando.github.com/nodecfdi/rfc/commit/e628da0f71b073d0bd444585ee7deba225a73472)
-- docs: :memo: update link with target documentation in nodecfdi portal library [`c3f9ca5`](https://luffynando.github.com/nodecfdi/rfc/commit/c3f9ca54906af0fb49d29acab9555513f3809d82)
-- chore(deps): :arrow_up: update dependencies [`0580d8a`](https://luffynando.github.com/nodecfdi/rfc/commit/0580d8a515e4b45d62d567b39222d6430223c921)
+- docs: :memo: update generated docs with typedoc and new theme in mode expand [`42058c5`](https://github.com/nodecfdi/rfc/commit/42058c541f0aa41c03602bdfb20ad99443996d71)
+- refactor: :wastebasket: remove old config and unused file configs dirs and files [`b94afb8`](https://github.com/nodecfdi/rfc/commit/b94afb88ee4bc1b4a98a6a9d9e9aef675b9cd1ea)
+- docs: :memo: generate docs [`65d7d75`](https://github.com/nodecfdi/rfc/commit/65d7d7529738755c2178c20b470606e861e5f3e8)
+- chore(release): :tada: 2.0.5 [`84f161d`](https://github.com/nodecfdi/rfc/commit/84f161d59ecc8fc1f1a181b1ae1498c7e63949fa)
+- chore: :arrow_up: update dependencies, eslint config and changelog generator [`3774aea`](https://github.com/nodecfdi/rfc/commit/3774aeac545e62e8c0e47a30e857d1cc145d7fba)
+- ci: :green_heart: update husky tool and update workflows for github with latest changes in org [`cd5c92e`](https://github.com/nodecfdi/rfc/commit/cd5c92e539f3ba493fe21ce0825a1add5d1a22be)
+- refactor: :recycle: update imports exports on src files for usage latest imports path in package.json [`8179fa7`](https://github.com/nodecfdi/rfc/commit/8179fa7882235549b1a693fc60d8cc8d737ffba4)
+- build: :construction: update exports and types generated by tshy and typescript bundler [`b9ded93`](https://github.com/nodecfdi/rfc/commit/b9ded93034bf59404ed58146a408fcecd11579e9)
+- style: :rotating_light: resolve problems reported by eslint [`1053d96`](https://github.com/nodecfdi/rfc/commit/1053d96e7f148aacfb64676446fc1260685e14d8)
+- docs: :memo: add logo in badge build [`69f5f84`](https://github.com/nodecfdi/rfc/commit/69f5f84d6c2e8c7d79529e2998d4b891d81308cf)
+- chore: :construction: add missing publish tool lib for release [`051cc97`](https://github.com/nodecfdi/rfc/commit/051cc9787719881941b49496e53f139348941332)
 
-## [v2.0.3](https://luffynando.github.com/nodecfdi/rfc/compare/v2.0.2...v2.0.3) - 2024-04-27
+## [v2.0.4](https://github.com/nodecfdi/rfc/compare/v2.0.3...v2.0.4) - 2024-07-01
+
+### Commits
+
+- docs: :memo: generate docs [`e628da0`](https://github.com/nodecfdi/rfc/commit/e628da0f71b073d0bd444585ee7deba225a73472)
+- docs: :memo: update link with target documentation in nodecfdi portal library [`c3f9ca5`](https://github.com/nodecfdi/rfc/commit/c3f9ca54906af0fb49d29acab9555513f3809d82)
+- chore(deps): :arrow_up: update dependencies [`0580d8a`](https://github.com/nodecfdi/rfc/commit/0580d8a515e4b45d62d567b39222d6430223c921)
+- test: :recycle: prefer not sepair number [`fa87bbb`](https://github.com/nodecfdi/rfc/commit/fa87bbb5323418be0267f9444caf6e88d7df4bbc)
+- chore: :arrow_up: update dependencies [`554cdfa`](https://github.com/nodecfdi/rfc/commit/554cdfa650626eef94eda6a039e919977a9d0fd0)
+- chore(release): :tada: 2.0.4 [`51fc1e4`](https://github.com/nodecfdi/rfc/commit/51fc1e49237f008d26f3b80600e130d5bf605eb0)
+- chore(release): :tada: 2.0.4 [`b2b0149`](https://github.com/nodecfdi/rfc/commit/b2b0149f64814f847810a767ddb6c6eb295fa954)
+- chore: :arrow_up: update dependencies [`6a0f217`](https://github.com/nodecfdi/rfc/commit/6a0f217ff6c7667839e464a8eb9312b5f1343817)
+- chore: :construction: set template for message commit release [`1d525d6`](https://github.com/nodecfdi/rfc/commit/1d525d66fec07532e242727c49416ebc5e2c5776)
+
+## [v2.0.3](https://github.com/nodecfdi/rfc/compare/v2.0.2...v2.0.3) - 2024-04-27
 
 ### Merged
 
-- chore: release version 2.0.3 [`#51`](https://luffynando.github.com/nodecfdi/rfc/pull/51)
+- chore: release version 2.0.3 [`#51`](https://github.com/nodecfdi/rfc/pull/51)
 
 ### Commits
 
-- refactor: :fire: remove old config files and tests [`a4f65c2`](https://luffynando.github.com/nodecfdi/rfc/commit/a4f65c2a21071dd1b3926eb53d372acd98826305)
-- docs: :memo: update api docs with new exports [`98d5fda`](https://luffynando.github.com/nodecfdi/rfc/commit/98d5fdac48009952759f39ea373614200afbc6ea)
-- chore: :truck: update exports and small maintenance code [`20719c0`](https://luffynando.github.com/nodecfdi/rfc/commit/20719c0168cea324ee75f01f77e9e188f292378e)
+- refactor: :fire: remove old config files and tests [`a4f65c2`](https://github.com/nodecfdi/rfc/commit/a4f65c2a21071dd1b3926eb53d372acd98826305)
+- docs: :memo: update api docs with new exports [`98d5fda`](https://github.com/nodecfdi/rfc/commit/98d5fdac48009952759f39ea373614200afbc6ea)
+- chore: :truck: update exports and small maintenance code [`20719c0`](https://github.com/nodecfdi/rfc/commit/20719c0168cea324ee75f01f77e9e188f292378e)
+- docs: :memo: generate docs [`e5946d6`](https://github.com/nodecfdi/rfc/commit/e5946d6b0e0a685a257a2326f6f587192b4a5c6c)
+- chore: :truck: prepare for release version [`c78bdff`](https://github.com/nodecfdi/rfc/commit/c78bdff253f9894f9d540e9a76ebc0c2971b088b)
+- refactor(tools): :construction: update config tools and file configs to new standard organization [`39e892f`](https://github.com/nodecfdi/rfc/commit/39e892f5da32c4b0fae9bafebb095eb3388d905c)
+- chore(deps): pin dependencies [`86f3673`](https://github.com/nodecfdi/rfc/commit/86f36733a1efa48fa18f162498ee8f89aeddf799)
+- ci: :green_heart: update workflows sonar and build [`37e2f05`](https://github.com/nodecfdi/rfc/commit/37e2f059aaaad3b2505e6a80b5f26ad35a2a456c)
+- perf: :construction: now errors are exports isolated in a module [`2c634fd`](https://github.com/nodecfdi/rfc/commit/2c634fd500a7f18079cbf003613ae86dccb89616)
+- chore(deps): update dependency @types/node to v20.12.7 [`81a5edb`](https://github.com/nodecfdi/rfc/commit/81a5edbf23819ae583d663d7fbf578e49c4a4712)
+- docs: :memo: update license and move to file with extension md [`2ed093b`](https://github.com/nodecfdi/rfc/commit/2ed093b9bfaeac0931258b9245e093b346ff2efb)
+- chore: :memo: update changelog [`705edb5`](https://github.com/nodecfdi/rfc/commit/705edb5b1d61bb62df643db6d2c9246c6bcd5959)
+- chore(deps): update dependency typedoc to v0.25.13 [`2758587`](https://github.com/nodecfdi/rfc/commit/2758587a24f55ff12371c210819ce2af46019dff)
+- chore(release): :tada: update changelog for release 2.0.3 [`8a1a0fa`](https://github.com/nodecfdi/rfc/commit/8a1a0fa54e8d97b3a1721ff74dba5115c4b3dfda)
+- chore(deps): pin dependencies [`8fb0645`](https://github.com/nodecfdi/rfc/commit/8fb06458691761e821893a234800963122125036)
+- perf: :zap: move exports to isolated index file in root [`883dbd2`](https://github.com/nodecfdi/rfc/commit/883dbd244c22fb6b89eb6aee13692006f055c829)
+- chore(release): 2.0.3 :tada: [`c046244`](https://github.com/nodecfdi/rfc/commit/c046244064d9ae742309c324d14d6ac5f02dbcd1)
 
-## [v2.0.2](https://luffynando.github.com/nodecfdi/rfc/compare/v2.0.1...v2.0.2) - 2024-04-03
+## [v2.0.2](https://github.com/nodecfdi/rfc/compare/v2.0.1...v2.0.2) - 2024-04-03
 
 ### Merged
 
-- chore: 🚀 version bump 2.0.2 [`#45`](https://luffynando.github.com/nodecfdi/rfc/pull/45)
+- chore: 🚀 version bump 2.0.2 [`#45`](https://github.com/nodecfdi/rfc/pull/45)
 
 ### Commits
 
-- style(tools): :rotating_light: update config for usage standard of organization [`414bab7`](https://luffynando.github.com/nodecfdi/rfc/commit/414bab7e9dd1b9ab401d6ae9e157b590f009efac)
-- chore(deps): :arrow_up: update configs for linting and tools formatter to standard org [`9dbf8ec`](https://luffynando.github.com/nodecfdi/rfc/commit/9dbf8ec7f80fe4c3eaa5bbbaa177901633975f41)
-- docs: :memo: generate docs [`4db1ef8`](https://luffynando.github.com/nodecfdi/rfc/commit/4db1ef89dc2c9620a3ba93f757b891e1627c41a2)
+- style(tools): :rotating_light: update config for usage standard of organization [`414bab7`](https://github.com/nodecfdi/rfc/commit/414bab7e9dd1b9ab401d6ae9e157b590f009efac)
+- chore(deps): :arrow_up: update configs for linting and tools formatter to standard org [`9dbf8ec`](https://github.com/nodecfdi/rfc/commit/9dbf8ec7f80fe4c3eaa5bbbaa177901633975f41)
+- docs: :memo: generate docs [`4db1ef8`](https://github.com/nodecfdi/rfc/commit/4db1ef89dc2c9620a3ba93f757b891e1627c41a2)
+- refactor: :recycle: apply refactor code for latest rules used in org [`c0702b2`](https://github.com/nodecfdi/rfc/commit/c0702b20380dd1919ebaf871a9c266847375ca47)
+- chore: :rocket: version bump 2.0.2 [`884b2b1`](https://github.com/nodecfdi/rfc/commit/884b2b16cb4ce264113c4479f86b0ed9d315154a)
+- ci(deps): :green_heart: disable tests on failed node version 17 [`6a256ce`](https://github.com/nodecfdi/rfc/commit/6a256ce75a2b064fc50ca9c2612e958b0f98630c)
 
-## [v2.0.1](https://luffynando.github.com/nodecfdi/rfc/compare/v2.0.0...v2.0.1) - 2024-02-27
+## [v2.0.1](https://github.com/nodecfdi/rfc/compare/v2.0.0...v2.0.1) - 2024-02-27
 
 ### Merged
 
-- chore: version bump 2.0.1 [`#44`](https://luffynando.github.com/nodecfdi/rfc/pull/44)
+- chore: version bump 2.0.1 [`#44`](https://github.com/nodecfdi/rfc/pull/44)
 
 ### Commits
 
-- docs: :memo: generate docs [`7b2fa51`](https://luffynando.github.com/nodecfdi/rfc/commit/7b2fa5128c236d64a49eb33baf8199c7fdd867ff)
-- fix(types): :label: resolve correct types for import and require exports [`6ea6ac6`](https://luffynando.github.com/nodecfdi/rfc/commit/6ea6ac668637b81bff5723662bf3740e7d69610e)
-- chore: :rocket: version bump 2.0.1 [`38c27d3`](https://luffynando.github.com/nodecfdi/rfc/commit/38c27d3268d7dc1c9fd4769bd8c4024dcbaffaba)
+- docs: :memo: generate docs [`7b2fa51`](https://github.com/nodecfdi/rfc/commit/7b2fa5128c236d64a49eb33baf8199c7fdd867ff)
+- fix(types): :label: resolve correct types for import and require exports [`6ea6ac6`](https://github.com/nodecfdi/rfc/commit/6ea6ac668637b81bff5723662bf3740e7d69610e)
+- chore: :rocket: version bump 2.0.1 [`38c27d3`](https://github.com/nodecfdi/rfc/commit/38c27d3268d7dc1c9fd4769bd8c4024dcbaffaba)
 
-## [v2.0.0](https://luffynando.github.com/nodecfdi/rfc/compare/v1.3.2...v2.0.0) - 2024-02-27
+## [v2.0.0](https://github.com/nodecfdi/rfc/compare/v1.3.2...v2.0.0) - 2024-02-27
 
 ### Merged
 
-- chore: version bump 2.0.0 [`#43`](https://luffynando.github.com/nodecfdi/rfc/pull/43)
+- chore: version bump 2.0.0 [`#43`](https://github.com/nodecfdi/rfc/pull/43)
 
 ### Commits
 
-- chore(tools): :wrench: update deps to latest config tools (eslint, prettier, commitlint, etc) [`85eae07`](https://luffynando.github.com/nodecfdi/rfc/commit/85eae076cb0d48de8859c3edfd6191a67375925e)
-- docs: generate docs [`543e14b`](https://luffynando.github.com/nodecfdi/rfc/commit/543e14bedd71661dddb9c1171444e967dd8cda42)
-- style: :rotating_light: update files with latest lint and formatter standard [`e90d397`](https://luffynando.github.com/nodecfdi/rfc/commit/e90d397497271d4a5b577e9aaf0f97fb2f5822d5)
+- chore(tools): :wrench: update deps to latest config tools (eslint, prettier, commitlint, etc) [`85eae07`](https://github.com/nodecfdi/rfc/commit/85eae076cb0d48de8859c3edfd6191a67375925e)
+- docs: generate docs [`543e14b`](https://github.com/nodecfdi/rfc/commit/543e14bedd71661dddb9c1171444e967dd8cda42)
+- style: :rotating_light: update files with latest lint and formatter standard [`e90d397`](https://github.com/nodecfdi/rfc/commit/e90d397497271d4a5b577e9aaf0f97fb2f5822d5)
+- chore(deps): update dependency vite to v4.5.2 [security] [`b41072b`](https://github.com/nodecfdi/rfc/commit/b41072b158084240e71644f42e90d83aa98b5908)
+- chore(deps): :arrow_up: update lock and dependencies from main to dev [`bca8807`](https://github.com/nodecfdi/rfc/commit/bca88070c3daf7936c48e479223de4cdfe8f0e47)
+- style: apply new rules added on shared config [`22faa60`](https://github.com/nodecfdi/rfc/commit/22faa60c8428de02e41560be0b6e1444aa11243a)
+- chore: update with latest eslint-nodecfdi config and apply fixes [`815f839`](https://github.com/nodecfdi/rfc/commit/815f83994bd09f75ac0479e7ea88e54cb7c74265)
+- chore(deps): update vitest monorepo to ^0.34.0 [`16d270d`](https://github.com/nodecfdi/rfc/commit/16d270df6dc40a49a9fc4723b16688ec26f78715)
+- build: :hammer: change to tsup to usage vite on library mode for generation lib [`dd59f67`](https://github.com/nodecfdi/rfc/commit/dd59f679a705ffd72237e41e0d26f6a5ef3c123a)
+- test: :bug: resolve problem with bad ts patch, usage relative path [`f99155f`](https://github.com/nodecfdi/rfc/commit/f99155ffce38f833cf5af792e42feb60f1a0f37c)
+- style: :rotating_light: update files with latest lint and formatter standard [`3abc3ea`](https://github.com/nodecfdi/rfc/commit/3abc3eaa67a9941d834d5873b421c22843d0deb1)
+- docs: :memo: update library and theme for generate docs for typescript proyect [`392b89d`](https://github.com/nodecfdi/rfc/commit/392b89d20faf6a40df65fe907e5260d05e187c07)
+- ci: :arrow_up: update actions to latest versions and default version node to 20 [`ed5abd4`](https://github.com/nodecfdi/rfc/commit/ed5abd402d131953d40d0448a079dbfb44b8e37a)
+- chore(deps): update dependency typedoc to ^0.25.0 [`afcb7da`](https://github.com/nodecfdi/rfc/commit/afcb7da03a6fc17dfb0236590af77dd36834a41b)
+- chore: :rocket: version bump to 2.0.0 [`cc375fa`](https://github.com/nodecfdi/rfc/commit/cc375faac0f17b0580a1b8dd3b64bbc0276ce4a1)
+- docs(license): :memo: update licence to 2024 happy new year [`011238e`](https://github.com/nodecfdi/rfc/commit/011238e362a0009c04709d8d1903acdfa57b6dcb)
 
-## [v1.3.2](https://luffynando.github.com/nodecfdi/rfc/compare/v1.3.1...v1.3.2) - 2023-07-08
+## [v1.3.2](https://github.com/nodecfdi/rfc/compare/v1.3.1...v1.3.2) - 2023-07-08
 
 ### Merged
 
-- chore: version bump 1.3.2 [`#21`](https://luffynando.github.com/nodecfdi/rfc/pull/21)
+- chore: version bump 1.3.2 [`#21`](https://github.com/nodecfdi/rfc/pull/21)
 
 ### Commits
 
-- chore: update dependencies and apply new fixes on suite eslint rules [`a7ac07b`](https://luffynando.github.com/nodecfdi/rfc/commit/a7ac07b39498de02cab0bf8ee3db0daee2e33054)
-- chore(deps): update dependency typedoc to ^0.24.0 [`99d84f3`](https://luffynando.github.com/nodecfdi/rfc/commit/99d84f32b2f6f3ce1eb43bdf7bd0cdab616f5b94)
-- docs: generate docs [`6d8d8d9`](https://luffynando.github.com/nodecfdi/rfc/commit/6d8d8d9302c2c7b30a437d595fcb4c106452623d)
+- chore: update dependencies and apply new fixes on suite eslint rules [`a7ac07b`](https://github.com/nodecfdi/rfc/commit/a7ac07b39498de02cab0bf8ee3db0daee2e33054)
+- chore(deps): update dependency typedoc to ^0.24.0 [`99d84f3`](https://github.com/nodecfdi/rfc/commit/99d84f32b2f6f3ce1eb43bdf7bd0cdab616f5b94)
+- docs: generate docs [`6d8d8d9`](https://github.com/nodecfdi/rfc/commit/6d8d8d9302c2c7b30a437d595fcb4c106452623d)
+- chore(deps): update vitest monorepo to ^0.31.0 [`5cfc3cb`](https://github.com/nodecfdi/rfc/commit/5cfc3cb8041437ddc278cfdb34cfb7db0459ec58)
+- chore(deps): update vitest monorepo to ^0.32.0 [`6913fda`](https://github.com/nodecfdi/rfc/commit/6913fda0dd7624d388996c913301b072c66fedcd)
+- chore(deps): update vitest monorepo to ^0.29.0 [`e0294f5`](https://github.com/nodecfdi/rfc/commit/e0294f526ce5b4a2266167acc19c395a1103fbe8)
+- refactor: simplify checksum algorithm [`97ffe90`](https://github.com/nodecfdi/rfc/commit/97ffe90aba0b8e805df85e881348078ad0481b79)
+- ci: update workflows with latest github changes [`af7c4bb`](https://github.com/nodecfdi/rfc/commit/af7c4bbee9b8f0cc6c32d0c63f5c9b20ae38c2fb)
 
-## [v1.3.1](https://luffynando.github.com/nodecfdi/rfc/compare/v1.3.0...v1.3.1) - 2023-02-23
+## [v1.3.1](https://github.com/nodecfdi/rfc/compare/v1.3.0...v1.3.1) - 2023-02-23
 
 ### Merged
 
-- chore: version bump - fixed problem with exports and bundlers [`#10`](https://luffynando.github.com/nodecfdi/rfc/pull/10)
+- chore: version bump - fixed problem with exports and bundlers [`#10`](https://github.com/nodecfdi/rfc/pull/10)
 
 ### Commits
 
-- docs: generate docs [`7462b53`](https://luffynando.github.com/nodecfdi/rfc/commit/7462b537a147d1c42b2b30acbd169898cb88421b)
-- chore: update dependencies and fixed problem with exports for work with bundlers [`2097637`](https://luffynando.github.com/nodecfdi/rfc/commit/2097637d5afde6a2dce7e98058dba1da4bcdd137)
-- chore(deps): update vitest monorepo to ^0.28.0 [`c418688`](https://luffynando.github.com/nodecfdi/rfc/commit/c418688fbf5db02ab6ed533ca54636fbeb86e726)
+- docs: generate docs [`7462b53`](https://github.com/nodecfdi/rfc/commit/7462b537a147d1c42b2b30acbd169898cb88421b)
+- chore: update dependencies and fixed problem with exports for work with bundlers [`2097637`](https://github.com/nodecfdi/rfc/commit/2097637d5afde6a2dce7e98058dba1da4bcdd137)
+- chore(deps): update vitest monorepo to ^0.28.0 [`c418688`](https://github.com/nodecfdi/rfc/commit/c418688fbf5db02ab6ed533ca54636fbeb86e726)
+- chore: version bump and update readme with usage in cdn - browser [`e5effb9`](https://github.com/nodecfdi/rfc/commit/e5effb9bef39f57e6ea2aea7984b52ffe33c96f7)
+- chore(deps): update dependency eslint-config-xo-typescript to ^0.56.0 [`8bb1364`](https://github.com/nodecfdi/rfc/commit/8bb1364cde2227114165ce714ac5bd74abc096ed)
+- chore(deps): update dependency @rollup/plugin-terser to ^0.4.0 [`192d411`](https://github.com/nodecfdi/rfc/commit/192d411fe7f0c19820411fce78dbbddbe8e83b81)
 
-## [v1.3.0](https://luffynando.github.com/nodecfdi/rfc/compare/v1.2.2...v1.3.0) - 2023-01-16
+## [v1.3.0](https://github.com/nodecfdi/rfc/compare/v1.2.2...v1.3.0) - 2023-01-16
 
 ### Merged
 
-- chore: version bump 1.3.0 [`#6`](https://luffynando.github.com/nodecfdi/rfc/pull/6)
+- chore: version bump 1.3.0 [`#6`](https://github.com/nodecfdi/rfc/pull/6)
 
 ### Commits
 
-- chore: update deps and update gen lib from microbundle to rollup and for types add api-extractor [`0a1386c`](https://luffynando.github.com/nodecfdi/rfc/commit/0a1386c58bc1307f64b3b4724d5fd834ad3d5bcd)
-- chore: apply lint fixes and increment code coverage to 100 [`c45d5a1`](https://luffynando.github.com/nodecfdi/rfc/commit/c45d5a10af21b1ca6c21ccbf0fe4ae5222d2a048)
-- ci: update workflows with new scripts and github updates [`42cc958`](https://luffynando.github.com/nodecfdi/rfc/commit/42cc95875a8b04b3e1884bc5716787814bda5a4c)
+- chore: update deps and update gen lib from microbundle to rollup and for types add api-extractor [`0a1386c`](https://github.com/nodecfdi/rfc/commit/0a1386c58bc1307f64b3b4724d5fd834ad3d5bcd)
+- chore: apply lint fixes and increment code coverage to 100 [`c45d5a1`](https://github.com/nodecfdi/rfc/commit/c45d5a10af21b1ca6c21ccbf0fe4ae5222d2a048)
+- ci: update workflows with new scripts and github updates [`42cc958`](https://github.com/nodecfdi/rfc/commit/42cc95875a8b04b3e1884bc5716787814bda5a4c)
+- refactor: remove old config files [`0ebd00a`](https://github.com/nodecfdi/rfc/commit/0ebd00a53a70e162f0d26eb1f1abec6b9bf74c6c)
+- docs: generate docs [`1050967`](https://github.com/nodecfdi/rfc/commit/10509672d09e949e54595c69bca2bcbab8a18b95)
+- docs: fixed badge for build action [`c9164d9`](https://github.com/nodecfdi/rfc/commit/c9164d932c4b9c208fbb2e040dbb368f7e480d4e)
+- chore: version bump 1.2.3 [`e134d4d`](https://github.com/nodecfdi/rfc/commit/e134d4d56464c082ed4ab44268bcc9b670cc7daf)
+- chore: version bump 1.3.0 drop support to node version 12 [`abd07d1`](https://github.com/nodecfdi/rfc/commit/abd07d167cd48ca9773073b933d81d89ec792b74)
+- chore: fixed build library with external luxon and global for iife format [`411fd0d`](https://github.com/nodecfdi/rfc/commit/411fd0d8a908f6afafd18c0e4752d2e0d557417d)
+- refactor: remove old config globals [`27ff7ce`](https://github.com/nodecfdi/rfc/commit/27ff7cec25abc640fbc4c6d913468df4c8834738)
+- chore: drop support to node version 12 [`7f446cc`](https://github.com/nodecfdi/rfc/commit/7f446cc216ea68f4e1bcdd6084c608fd6f3d7d6a)
+- docs: update license year, happy new 2023! [`75941d2`](https://github.com/nodecfdi/rfc/commit/75941d29214be836a7cce98c965baae8d4b2db2b)
 
-## [v1.2.2](https://luffynando.github.com/nodecfdi/rfc/compare/v1.2.1...v1.2.2) - 2022-07-29
+## [v1.2.2](https://github.com/nodecfdi/rfc/compare/v1.2.1...v1.2.2) - 2022-07-29
 
 ### Merged
 
-- version bump 1.2.2 [`#2`](https://luffynando.github.com/nodecfdi/rfc/pull/2)
+- version bump 1.2.2 [`#2`](https://github.com/nodecfdi/rfc/pull/2)
 
 ### Commits
 
-- chore: migrate from rollup to microbundle configs [`abf4aaa`](https://luffynando.github.com/nodecfdi/rfc/commit/abf4aaa33052e14d16018b8c0fc449bcb542daac)
-- docs: generate docs for current release 1.2.2 [`934e2f5`](https://luffynando.github.com/nodecfdi/rfc/commit/934e2f5e221058ee134f145f9989335a76875233)
-- refactor: remove old config files [`b041b35`](https://luffynando.github.com/nodecfdi/rfc/commit/b041b35b03a2e43f5c0f1e41041a7b6b3c94bfa8)
+- chore: migrate from rollup to microbundle configs [`abf4aaa`](https://github.com/nodecfdi/rfc/commit/abf4aaa33052e14d16018b8c0fc449bcb542daac)
+- docs: generate docs for current release 1.2.2 [`934e2f5`](https://github.com/nodecfdi/rfc/commit/934e2f5e221058ee134f145f9989335a76875233)
+- refactor: remove old config files [`b041b35`](https://github.com/nodecfdi/rfc/commit/b041b35b03a2e43f5c0f1e41041a7b6b3c94bfa8)
+- ci: added build workflow and sonarcloud [`f8650da`](https://github.com/nodecfdi/rfc/commit/f8650daeda7c6c762ce424d3a3c2a34f41f2b99d)
+- docs: added missing doc, changelog, code of conduct and contributing [`75c6335`](https://github.com/nodecfdi/rfc/commit/75c6335e795d1569a7fca8511749af51ec8c4d99)
+- chore: update deps [`ca90ab8`](https://github.com/nodecfdi/rfc/commit/ca90ab813eeb0215465791a83c1c48db4b23b3d2)
+- fix: resolve lint rules and sonarcloud rules reported [`c3d820a`](https://github.com/nodecfdi/rfc/commit/c3d820aadc1f0d3270f73848a554229dab8d3d08)
+- docs: update badges on readme [`c0d0a7e`](https://github.com/nodecfdi/rfc/commit/c0d0a7e804a64011aa64d6a32c81d9d5a488e4b7)
+- chore: added changeset, husky and VSCODE DEBUG [`cb7ee5e`](https://github.com/nodecfdi/rfc/commit/cb7ee5e2fedf0198b825b05d3228a66d4efd2282)
+- test: increment coverage and apply linter rules [`bbddb82`](https://github.com/nodecfdi/rfc/commit/bbddb8281fa74eb6b1862a7ec6fac657c43c0c09)
+- chore: version bump 1.2.2 [`031d7c1`](https://github.com/nodecfdi/rfc/commit/031d7c1a84bbe40e400ced5def39550f967b1fc0)
 
-## [v1.2.1](https://luffynando.github.com/nodecfdi/rfc/compare/v1.2.0...v1.2.1) - 2022-03-02
+## [v1.2.1](https://github.com/nodecfdi/rfc/compare/v1.2.0...v1.2.1) - 2022-03-02
 
 ### Commits
 
-- docs: update docs for release v1.2.1 [`4ab25cb`](https://luffynando.github.com/nodecfdi/rfc/commit/4ab25cb5c45b287676023585774665cb24627abe)
-- fix: resolve bad validation with flags and update method isValid to work with flags [`e94cbe6`](https://luffynando.github.com/nodecfdi/rfc/commit/e94cbe6486e402a4265415d13aea4c97690553b8)
+- docs: update docs for release v1.2.1 [`4ab25cb`](https://github.com/nodecfdi/rfc/commit/4ab25cb5c45b287676023585774665cb24627abe)
+- fix: resolve bad validation with flags and update method isValid to work with flags [`e94cbe6`](https://github.com/nodecfdi/rfc/commit/e94cbe6486e402a4265415d13aea4c97690553b8)
 
-## [v1.2.0](https://luffynando.github.com/nodecfdi/rfc/compare/v1.1.0...v1.2.0) - 2022-02-26
+## [v1.2.0](https://github.com/nodecfdi/rfc/compare/v1.1.0...v1.2.0) - 2022-02-26
 
 ### Commits
 
-- chore: added rule for consistent quote-props and fixes eslint [`3947318`](https://luffynando.github.com/nodecfdi/rfc/commit/394731869b449a84e6b93bd24adc14a4fd98e842)
-- docs: prepare update docs for release version 1.2.0 [`1f30b26`](https://luffynando.github.com/nodecfdi/rfc/commit/1f30b26ad64965ad1e868b31e82c8472df5f65c9)
-- chore: update dependencies, added more rules to eslint, and small fixes [`1d1d049`](https://luffynando.github.com/nodecfdi/rfc/commit/1d1d049e75dde3f020685a2e740f0d88a939c764)
+- chore: added rule for consistent quote-props and fixes eslint [`3947318`](https://github.com/nodecfdi/rfc/commit/394731869b449a84e6b93bd24adc14a4fd98e842)
+- docs: prepare update docs for release version 1.2.0 [`1f30b26`](https://github.com/nodecfdi/rfc/commit/1f30b26ad64965ad1e868b31e82c8472df5f65c9)
+- chore: update dependencies, added more rules to eslint, and small fixes [`1d1d049`](https://github.com/nodecfdi/rfc/commit/1d1d049e75dde3f020685a2e740f0d88a939c764)
+- feat: added isValid, checkIsValid and obtainDate methods to rfc. [`54d7274`](https://github.com/nodecfdi/rfc/commit/54d727417f793f388656393eae370d6f23377b84)
+- docs: update license, happy new year! [`2bc0f1f`](https://github.com/nodecfdi/rfc/commit/2bc0f1fa965906a3e83afe144c647ba6afe83e70)
 
 ## v1.1.0 - 2021-12-24
 
 ### Commits
 
-- chore: prepare for release version 1.1.0 [`ddd43e6`](https://luffynando.github.com/nodecfdi/rfc/commit/ddd43e62bd55477864460efcd3001a4a7678c23c)
-- chore: rebuild base of library [`886e868`](https://luffynando.github.com/nodecfdi/rfc/commit/886e868b14d5c1b6ef3dcadd4ab0f20376c388ee)
-- chore: added GitHub workflow action [`667b22b`](https://luffynando.github.com/nodecfdi/rfc/commit/667b22b8b490a054bfedb0133ea0c6b8878e383f)
+- chore: prepare for release version 1.1.0 [`ddd43e6`](https://github.com/nodecfdi/rfc/commit/ddd43e62bd55477864460efcd3001a4a7678c23c)
+- chore: rebuild base of library [`886e868`](https://github.com/nodecfdi/rfc/commit/886e868b14d5c1b6ef3dcadd4ab0f20376c388ee)
+- chore: added GitHub workflow action [`667b22b`](https://github.com/nodecfdi/rfc/commit/667b22b8b490a054bfedb0133ea0c6b8878e383f)
+- docs: updated docs for release v1.1.0 [`14325e1`](https://github.com/nodecfdi/rfc/commit/14325e104ba30c225977e1d9e53b5c0bd5340294)
+- refactor: use sorter import files on tests [`191b233`](https://github.com/nodecfdi/rfc/commit/191b2333a38c354d1fea020638b7d924f5ae568b)

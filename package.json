@@ -1,7 +1,7 @@
 {
   "name": "@nodecfdi/rfc",
   "type": "module",
-  "version": "2.0.6",
+  "version": "3.0.0",
   "packageManager": "pnpm@12.31.0",
   "description": "Librería para trabajar con RFC (Mexicano)",
   "author": "Fernando Isidro <luffynando@gmail.com>",
