@@ -30,7 +30,17 @@ Librería inspirada por la versión para php <https://github.com/phpcfdi/rfc>
 Instala el paquete junto con su dependencia `luxon`:
 
 ```bash
+# pnpm
+pnpm add @nodecfdi/rfc luxon
+
+# npm
 npm install @nodecfdi/rfc luxon
+
+# yarn
+yarn add @nodecfdi/rfc luxon
+
+# bun
+bun add @nodecfdi/rfc luxon
 ```
 
 Ejemplo básico de uso:
