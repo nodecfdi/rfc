@@ -124,5 +124,11 @@
         "pnpm run changelog"
       ]
     }
+  },
+  "nodecfdi": {
+    "title": "RFC",
+    "icon": "i-tabler-id",
+    "category": "utilities",
+    "featured": true
   }
 }

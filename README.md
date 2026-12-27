@@ -25,6 +25,26 @@ Esta librería permite trabajar con esta clave desde el aplicativo de Node o Bro
 
 Librería inspirada por la versión para php <https://github.com/phpcfdi/rfc>
 
+## Inicio rápido
+
+Instala el paquete junto con su dependencia `luxon`:
+
+```bash
+npm install @nodecfdi/rfc luxon
+```
+
+Ejemplo básico de uso:
+
+```ts
+import { Rfc } from '@nodecfdi/rfc';
+
+const rfc = Rfc.parse('COSC8001137NA');
+
+console.log(rfc.getRfc()); // 'COSC8001137NA'
+console.log(rfc.isFisica()); // true
+console.log(Rfc.isValid('DIM8701081LA')); // true
+```
+
 ## Documentación
 
 La documentación está disponible en el sitio web [NodeCfdi](https://nodecfdi.com/packages/rfc/getting-started/)
